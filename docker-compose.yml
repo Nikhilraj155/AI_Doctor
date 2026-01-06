@@ -1,0 +1,18 @@
+version: '3.8'
+
+# Using MongoDB Atlas - no local MongoDB needed
+# Just configure MONGODB_URL in backend/.env with your Atlas connection string
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: medholo-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/uploads:/app/uploads
+    restart: unless-stopped
